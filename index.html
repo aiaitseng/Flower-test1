@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>花開台灣｜台灣四季花卉與賞花圖鑑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #faf7f2;
+      --bg-card: #ffffff;
+      --forest: #244034;
+      --forest-light: #3b6352;
+      --sakura: #c95b72;
+      --gold: #d49b35;
+      --text-main: #2b2b2b;
+      --text-muted: #666666;
+      --border: #e7e1d6;
+      --shadow: 0 10px 30px rgba(36, 64, 52, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    /* 導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--forest);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--sakura);
+    }
+
+    /* 主視覺 Hero */
+    .hero {
+      background: linear-gradient(135deg, #244034 0%, #375c4b 60%, #52735c 100%);
+      color: #fff;
+      padding: 80px 24px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(201, 91, 114, 0.18), transparent 45%),
+                  radial-gradient(circle at 80% 70%, rgba(212, 155, 53, 0.16), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--sakura);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(201, 91, 114, 0.35);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    /* 區塊通用 */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 2rem;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* 篩選與搜尋列 */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      background: #fff;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--forest);
+    }
+
+    /* 圖片上傳提示條 */
+    .photo-helper {
+      background: #f1efe9;
+      border: 1px dashed #bfb7a8;
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: #4b473f;
+    }
+
+    .photo-helper label {
+      background: var(--forest);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    /* 花卉卡片網格 */
+    .flower-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .flower-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flower-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(36, 64, 52, 0.14);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 210px;
+      background: #e9e4da;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+      display: block;
+    }
+
+    .flower-card:hover .card-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .img-fallback span {
+      font-size: 2.4rem;
+      margin-bottom: 6px;
+    }
+
+    .img-fallback small {
+      opacity: 0.9;
+      font-size: 0.8rem;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--forest);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-index {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(36, 64, 52, 0.78);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .card-title h3 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.25rem;
+      color: var(--forest);
+    }
+
+    .card-family {
+      font-size: 0.78rem;
+      color: var(--sakura);
+      font-weight: 500;
+    }
+
+    .card-sci {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: #444;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .card-meta {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* 四季賞花月曆 */
+    .calendar-section {
+      background: #fff;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      padding: 48px 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .season-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .season-box {
+      background: var(--bg-cream);
+      border-radius: var(--radius);
+      padding: 22px;
+      border-top: 4px solid var(--forest);
+    }
+
+    .season-box.spring { border-top-color: #e27893; }
+    .season-box.summer { border-top-color: #e3a72f; }
+    .season-box.autumn { border-top-color: #c96842; }
+    .season-box.winter { border-top-color: #4b7b8a; }
+
+    .season-box h3 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--forest);
+    }
+
+    .season-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .season-tags span {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .season-tags span:hover {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    /* 彈窗 Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 32, 26, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      max-width: 720px;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      animation: popIn 0.25s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: #222;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-img {
+      height: 300px;
+      background: #ddd;
+      position: relative;
+    }
+
+    .modal-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-body {
+      padding: 28px;
+    }
+
+    .modal-body h2 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.8rem;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    .modal-sub {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .info-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      background: var(--bg-cream);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--forest);
+      font-size: 0.8rem;
+      margin-bottom: 2px;
+    }
+
+    .modal-text {
+      color: #3a3a3a;
+      font-size: 0.96rem;
+      line-height: 1.8;
+    }
+
+    /* 頁尾 */
+    footer {
+      background: var(--forest);
+      color: rgba(255, 255, 255, 0.82);
+      text-align: center;
+      padding: 36px 24px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: #fff;
+      font-family: "Noto Serif TC", serif;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 56px 20px; }
+      .calendar-section { padding: 32px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav-container">
+      <a href="#" class="brand">🌿 花開台灣</a>
+      <ul class="nav-links">
+        <li><a href="#gallery">20大名花圖鑑</a></li>
+        <li><a href="#calendar">四季賞花月曆</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" style="max-width: 100%; padding-left: 24px; padding-right: 24px;">
+    <div class="hero-inner">
+      <div class="hero-badge">TAIWAN FLORA ARCHIVE • 精選 20 種代表花卉</div>
+      <h1>尋訪寶島的四時芳菲</h1>
+      <p>從春日的山櫻、五月雪油桐花，到夏日的黃金阿勃勒與高雅台灣一葉蘭。收錄台灣平地與高山最迷人的 20 種花卉與賞花勝地。</p>
+      <div class="hero-actions">
+        <a href="#gallery" class="btn btn-primary">探索花卉圖鑑</a>
+        <a href="#calendar" class="btn btn-outline">查看賞花月曆</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="section-header">
+      <h2>台灣經典花卉圖鑑</h2>
+      <p>點擊任一花卉卡片，可瀏覽完整植物小檔案、花語與台灣推薦賞花景點</p>
+    </div>
+
+    <div class="photo-helper">
+      <div>
+        📁 <strong>照片顯示說明：</strong>將你的 20 張照片依序命名為 <code>01.jpg</code> ～ <code>20.jpg</code> 放進同目錄的 <code>images/</code> 資料夾即可自動載入；或直接點擊右側按鈕一次選取這 20 張照片進行預覽！
+      </div>
+      <div>
+        <label for="batchUpload">上傳 20 張照片即時預覽</label>
+        <input type="file" id="batchUpload" accept="image/*" multiple hidden />
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab-btn active" data-season="all">全部 (20)</button>
+        <button class="tab-btn" data-season="春">🌸 春季賞花</button>
+        <button class="tab-btn" data-season="夏">☀️ 夏季賞花</button>
+        <button class="tab-btn" data-season="秋">🍂 秋季賞花</button>
+        <button class="tab-btn" data-season="冬">❄️ 冬季賞花</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜尋花名、景點（如：阿里山、竹子湖）..." />
+      </div>
+    </div>
+
+    <div class="flower-grid" id="flowerGrid"></div>
+  </section>
+
+  <section id="calendar">
+    <div class="calendar-section">
+      <div class="section-header">
+        <h2>台灣四季賞花月曆</h2>
+        <p>點擊下方的花名，即可快速開啟該花卉的介紹與賞花地點</p>
+      </div>
+      <div class="season-grid" id="seasonGrid"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>花開台灣 Taiwan Flora</strong> — 紀錄福爾摩沙的每一季繽紛</p>
+    <p style="margin-top: 6px; font-size: 0.82rem; opacity: 0.75;">收錄 20 種精選花卉資料｜純靜態網頁設計</p>
+  </footer>
+
+  <!-- 詳細資料彈窗 -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="關閉">✕</button>
+      <div class="modal-img" id="modalImgWrap"></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const flowers = [
+      {
+        id: 1,
+        name: "油桐花",
+        sci: "Vernicia fordii",
+        family: "大戟科",
+        seasons: ["春"],
+        bloomTime: "4月 - 5月",
+        spots: "苗栗三義、桃園大溪、新竹北埔、彰化八卦山",
+        meaning: "情竇初開、純潔的愛",
+        color: "#6a8e58",
+        emoji: "🤍",
+        desc: "台灣客家庄最具代表性的春末名花。潔白五瓣花朵帶點紅暈花心，微風吹拂時如雪片般飄落，被譽為「五月雪」。"
+      },
+      {
+        id: 2,
+        name: "大波斯菊",
+        sci: "Cosmos bipinnatus",
+        family: "菊科",
+        seasons: ["秋", "冬"],
+        bloomTime: "10月 - 12月",
+        spots: "台中新社花海、桃園大溪、彰化田中、台東池上",
+        meaning: "少女的純情、永遠快樂",
+        color: "#c96f8f",
+        emoji: "🌸",
+        desc: "秋冬稻作休耕期間，台灣農田常灑下大波斯菊作為綠肥，形成粉紅、紫紅交織的壯闊夕陽花海。"
+      },
+      {
+        id: 3,
+        name: "台灣百合",
+        sci: "Lilium formosanum",
+        family: "百合科",
+        seasons: ["春", "夏", "秋"],
+        bloomTime: "4月 - 9月（依海拔而異）",
+        spots: "東北角鼻頭角、太魯閣布洛灣、合歡山、北海岸",
+        meaning: "堅韌生命力、純潔高雅",
+        color: "#4a7a5c",
+        emoji: "🎺",
+        desc: "台灣特有種植物，從海濱峭壁到三千公尺高山都能見到它昂首綻放。花瓣白色、背側有明顯紫紅色條紋是其重要特徵。"
+      },
+      {
+        id: 4,
+        name: "山櫻花（緋寒櫻）",
+        sci: "Prunus campanulata",
+        family: "薔薇科",
+        seasons: ["冬", "春"],
+        bloomTime: "1月 - 3月",
+        spots: "陽明山、九族文化村、阿里山、烏來、武陵農場",
+        meaning: "熱情、高尚、春之信使",
+        color: "#b83556",
+        emoji: "🌺",
+        desc: "台灣原生櫻花，也是每年最早報春的櫻花品種。花朵呈深桃紅色、鐘形下垂，盛開時常吸引綠繡眼前來吸蜜。"
+      },
+      {
+        id: 5,
+        name: "蝴蝶蘭",
+        sci: "Phalaenopsis",
+        family: "蘭科",
+        seasons: ["冬", "春"],
+        bloomTime: "冬至春季（溫室全年可見）",
+        spots: "台南後壁（台灣蘭花生技園區）、台北士林官邸、彰化田尾",
+        meaning: "幸福向你飛來",
+        color: "#6b8071",
+        emoji: "🦋",
+        desc: "台灣素有「蘭花王國」美譽，蝴蝶蘭育種與栽培技術聞名全球。白色蝴蝶蘭高貴典雅，是年節與展覽的焦點。"
+      },
+      {
+        id: 6,
+        name: "杜鵑花",
+        sci: "Rhododendron",
+        family: "杜鵑花科",
+        seasons: ["春"],
+        bloomTime: "3月 - 5月（平地3月、高山5月）",
+        spots: "台大校園、大安森林公園、合歡山、新北萬里",
+        meaning: "愛的欣喜、節制與思念",
+        color: "#c7748b",
+        emoji: "💐",
+        desc: "台北市花「杜鵑花」每逢三月便在街道與校園熱情綻放；而四、五月的高山杜鵑（如玉山杜鵑）則在山巒間展現野性美。"
+      },
+      {
+        id: 7,
+        name: "吉野櫻",
+        sci: "Prunus × yedoensis",
+        family: "薔薇科",
+        seasons: ["春"],
+        bloomTime: "3月 - 4月",
+        spots: "淡水天元宮、阿里山國家森林遊樂區、杉林溪",
+        meaning: "純潔、高尚、精神之美",
+        color: "#769ec4",
+        emoji: "🌸",
+        desc: "花色呈淡粉白、花瓣較大且成簇盛開。藍天襯托下的吉野櫻如雲似雪，是阿里山與淡水天元宮春季最夢幻的風景。"
+      },
+      {
+        id: 8,
+        name: "向日葵",
+        sci: "Helianthus annuus",
+        family: "菊科",
+        seasons: ["夏", "秋"],
+        bloomTime: "5月 - 10月",
+        spots: "桃園觀音（向陽農場）、台中外埔、台南學甲",
+        meaning: "沉默的愛、崇拜與光輝",
+        color: "#d49b24",
+        emoji: "🌻",
+        desc: "金黃色的花盤總是朝向陽光，洋溢著熱情與生命力，是台灣夏季親子出遊、拍攝陽光美照的人氣花田主角。"
+      },
+      {
+        id: 9,
+        name: "朱槿（扶桑花）",
+        sci: "Hibiscus rosa-sinensis",
+        family: "錦葵科",
+        seasons: ["春", "夏", "秋", "冬"],
+        bloomTime: "全年皆可開花（夏秋最盛）",
+        spots: "全台公園綠地、花東縱谷、恆春半島、高雄",
+        meaning: "新鮮的戀情、熱情的愛",
+        color: "#c43832",
+        emoji: "🌺",
+        desc: "台灣鄉間與公園最親切的熱帶灌木，大紅色的花瓣與長長伸出的雄蕊柱十分醒目，過去常作為鄉間綠籬。"
+      },
+      {
+        id: 10,
+        name: "白色海芋",
+        sci: "Zantedeschia aethiopica",
+        family: "天南星科",
+        seasons: ["春"],
+        bloomTime: "3月 - 5月",
+        spots: "陽明山竹子湖",
+        meaning: "純潔、雄壯之美、青春活力",
+        color: "#5c7a52",
+        emoji: "🤍",
+        desc: "我們欣賞的「白色漏斗」其實是海芋的佛焰苞。每年春天陽明山竹子湖霧氣繚繞時，滿田白海芋宛如仙境。"
+      },
+      {
+        id: 11,
+        name: "阿勃勒",
+        sci: "Cassia fistula",
+        family: "豆科",
+        seasons: ["夏"],
+        bloomTime: "5月 - 6月",
+        spots: "台南白河、台南虎頭埤、台中興大園道、高雄文化中心",
+        meaning: "金色之戀",
+        color: "#cfa11d",
+        emoji: "✨",
+        desc: "初夏校園與行道樹最耀眼的主角！成串下垂的亮黃色總狀花序隨風飄落，在地面鋪成金色地毯，人稱「黃金雨」。"
+      },
+      {
+        id: 12,
+        name: "紫藤花",
+        sci: "Wisteria sinensis",
+        family: "豆科",
+        seasons: ["春"],
+        bloomTime: "3月下旬 - 4月",
+        spots: "淡水紫藤咖啡園、嘉義瑞里、武陵農場、桃園龜山",
+        meaning: "醉人的戀情、依依的思念",
+        color: "#8e6ca8",
+        emoji: "💜",
+        desc: "如紫色瀑布般垂掛而下的花穗，散發淡雅清香。每年春天僅綻放約兩至三週，是賞花客必追的夢幻花廊。"
+      },
+      {
+        id: 13,
+        name: "山茶花",
+        sci: "Camellia japonica",
+        family: "山茶科",
+        seasons: ["冬", "春"],
+        bloomTime: "11月 - 隔年3月",
+        spots: "陽明山花卉試驗中心、新竹香山、阿里山",
+        meaning: "理想的愛、謙讓與謹慎",
+        color: "#c93e5b",
+        emoji: "🌹",
+        desc: "在寒冬中依然能綻放飽滿花朵，葉片油亮濃綠。台灣育有數百種山茶花品種，花型千變萬化，極具古典韻味。"
+      },
+      {
+        id: 14,
+        name: "孔雀草（萬壽菊屬）",
+        sci: "Tagetes patula",
+        family: "菊科",
+        seasons: ["秋", "冬", "春"],
+        bloomTime: "10月 - 隔年4月",
+        spots: "台中新社花海、台北大佳河濱公園、彰化花壇",
+        meaning: "晴朗的天氣、爽朗快樂",
+        color: "#d47624",
+        emoji: "🌼",
+        desc: "花瓣呈現紅褐色鑲金黃邊的雙色漸層，色彩極為飽和鮮明，是台灣各地花海與節慶花壇不可或缺的繽紛草花。"
+      },
+      {
+        id: 15,
+        name: "嘉德麗雅蘭",
+        sci: "Cattleya",
+        family: "蘭科",
+        seasons: ["春", "秋"],
+        bloomTime: "依品種全年皆有（春秋為主）",
+        spots: "台灣國際蘭展、台北士林官邸、台中花市",
+        meaning: "高貴、優雅、成熟之美",
+        color: "#9e3b8d",
+        emoji: "🪻",
+        desc: "被尊稱為「蘭花之王」，花朵碩大且色彩豔麗，具有華麗的波浪狀唇瓣與濃郁香氣，深受台灣蘭花收藏家喜愛。"
+      },
+      {
+        id: 16,
+        name: "繡球花",
+        sci: "Hydrangea macrophylla",
+        family: "繡球花科",
+        seasons: ["夏"],
+        bloomTime: "5月 - 7月",
+        spots: "陽明山竹子湖、苗栗南庄高山青、南投杉林溪、桃園拉拉山",
+        meaning: "希望、美滿與團聚",
+        color: "#6b7ec4",
+        emoji: "💠",
+        desc: "花色會隨著土壤酸鹼值變化（酸性偏藍、鹼性偏粉紅）。初夏在涼爽山區盛開成巨大花球，視覺效果極為震撼。"
+      },
+      {
+        id: 17,
+        name: "薰衣草",
+        sci: "Lavandula",
+        family: "唇形科",
+        seasons: ["冬", "春"],
+        bloomTime: "11月 - 隔年4月",
+        spots: "台中新社薰衣草森林、新竹尖石、桃園大溪",
+        meaning: "等待愛情",
+        color: "#7b5ea7",
+        emoji: "🌾",
+        desc: "整片紫藍色的花穗隨微風搖曳並散發舒緩香氣。台灣氣候以冬春兩季最適合平地與淺山區的薰衣草盛開。"
+      },
+      {
+        id: 18,
+        name: "雞蛋花（緬梔花）",
+        sci: "Plumeria",
+        family: "夾竹桃科",
+        seasons: ["夏", "秋"],
+        bloomTime: "5月 - 10月",
+        spots: "墾丁、台南、高雄與全台校園公園",
+        meaning: "孕育希望、復活與新生",
+        color: "#d9b74a",
+        emoji: "🌼",
+        desc: "外白內黃的五瓣花朵宛如剝殼水煮蛋而得名。花期長且香氣清甜，落花完整可愛，充滿濃厚的熱帶度假氣息。"
+      },
+      {
+        id: 19,
+        name: "鬱金香",
+        sci: "Tulipa",
+        family: "百合科",
+        seasons: ["冬", "春"],
+        bloomTime: "1月 - 3月",
+        spots: "台中后里中社觀光花市、台北士林官邸、桃園桃源仙谷",
+        meaning: "愛的告白、永恆的祝福",
+        color: "#c93877",
+        emoji: "🌷",
+        desc: "經過低溫冷藏催芽後，在冬末初春於台灣各花展驚豔登場。紫紅、金黃、鮮紅的鬱金香花海讓人彷彿置身歐洲。"
+      },
+      {
+        id: 20,
+        name: "台灣一葉蘭",
+        sci: "Pleione formosana",
+        family: "蘭科",
+        seasons: ["春"],
+        bloomTime: "3月 - 5月",
+        spots: "嘉義阿里山一葉蘭自然保留區、南投溪頭、杉林溪",
+        meaning: "山林精靈、珍貴的純愛",
+        color: "#b8398d",
+        emoji: "🌺",
+        desc: "台灣高山特有的珍稀地生蘭，通常只長一片葉子而得名。春天於雲霧森林的青苔上開出豔麗桃紅花朵，令人屏息。"
+      }
+    ];
+
+    const customImages = {};
+    let currentSeason = "all";
+    let searchTerm = "";
+
+    const flowerGrid = document.getElementById("flowerGrid");
+    const seasonGrid = document.getElementById("seasonGrid");
+    const filterTabs = document.getElementById("filterTabs");
+    const searchInput = document.getElementById("searchInput");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalImgWrap = document.getElementById("modalImgWrap");
+    const modalBody = document.getElementById("modalBody");
+    const modalClose = document.getElementById("modalClose");
+    const batchUpload = document.getElementById("batchUpload");
+
+    function getImgPath(id) {
+      if (customImages[id]) return customImages[id];
+      return `images/${String(id).padStart(2, "0")}.jpg`;
+    }
+
+    function createFallbackHTML(flower) {
+      return `
+        <div class="img-fallback" style="background: linear-gradient(135deg, ${flower.color}, #244034);">
+          <span>${flower.emoji}</span>
+          <strong style="font-family: 'Noto Serif TC', serif; font-size: 1.15rem;">${flower.name}</strong>
+          <small>請放入 images/${String(flower.id).padStart(2, "0")}.jpg 或點擊上方匯入</small>
+        </div>
+      `;
+    }
+
+    function renderFlowers() {
+      const filtered = flowers.filter(f => {
+        const matchSeason = currentSeason === "all" || f.seasons.includes(currentSeason);
+        const keyword = searchTerm.trim().toLowerCase();
+        const matchSearch =
+          !keyword ||
+          f.name.toLowerCase().includes(keyword) ||
+          f.sci.toLowerCase().includes(keyword) ||
+          f.spots.toLowerCase().includes(keyword) ||
+          f.desc.toLowerCase().includes(keyword);
+        return matchSeason && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        flowerGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #666; padding: 40px;">找不到符合條件的花卉，試試其他關鍵字吧！</p>`;
+        return;
+      }
+
+      flowerGrid.innerHTML = filtered.map(f => `
+        <article class="flower-card" onclick="openModal(${f.id})">
+          <div class="card-img-wrap">
+            <img src="${getImgPath(f.id)}" alt="${f.name}" onerror="this.outerHTML = \`${createFallbackHTML(f).replace(/`/g, "\\`")}\`" />
+            <span class="card-badge">${f.bloomTime}</span>
+            <span class="card-index">${f.id}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">
+              <h3>${f.name}</h3>
+              <span class="card-family">${f.family}</span>
+            </div>
+            <div class="card-sci">${f.sci}</div>
+            <p class="card-desc">${f.desc}</p>
+            <div class="card-meta">
+              <span>📍 ${f.spots.split("、")[0]}</span>
+              <span>查看詳情 →</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderSeasonCalendar() {
+      const seasonDefs = [
+        { key: "春", title: "🌸 春季（3–5月）", cls: "spring" },
+        { key: "夏", title: "☀️ 夏季（6–8月）", cls: "summer" },
+        { key: "秋", title: "🍂 秋季（9–11月）", cls: "autumn" },
+        { key: "冬", title: "❄️ 冬季（12–2月）", cls: "winter" }
+      ];
+
+      seasonGrid.innerHTML = seasonDefs.map(s => {
+        const list = flowers.filter(f => f.seasons.includes(s.key));
+        return `
+          <div class="season-box ${s.cls}">
+            <h3>${s.title}</h3>
+            <div class="season-tags">
+              ${list.map(f => `<span onclick="openModal(${f.id})">${f.name}</span>`).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openModal = function(id) {
+      const f = flowers.find(item => item.id === id);
+      if (!f) return;
+
+      modalImgWrap.innerHTML = `
+        <img src="${getImgPath(f.id)}" alt="${f.name}" onerror="this.outerHTML = \`${createFallbackHTML(f).replace(/`/g, "\\`")}\`" />
+      `;
+
+      modalBody.innerHTML = `
+        <h2>${f.name}</h2>
+        <div class="modal-sub">${f.sci} ｜ ${f.family}</div>
+        <div class="info-list">
+          <div class="info-item"><strong>📅 台灣花期</strong>${f.bloomTime}</div>
+          <div class="info-item"><strong>💐 花語</strong>${f.meaning}</div>
+          <div class="info-item" style="grid-column: 1 / -1;"><strong>📍 台灣推薦賞花景點</strong>${f.spots}</div>
+        </div>
+        <p class="modal-text">${f.desc}</p>
+      `;
+
+      modalOverlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+    };
+
+    function closeModal() {
+      modalOverlay.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", e => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    filterTabs.addEventListener("click", e => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentSeason = btn.dataset.season;
+      renderFlowers();
+    });
+
+    searchInput.addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderFlowers();
+    });
+
+    // 支援使用者一次選取 20 張照片直接對應預覽
+    batchUpload.addEventListener("change", e => {
+      const files = Array.from(e.target.files).sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, { numeric: true })
+      );
+      files.slice(0, 20).forEach((file, idx) => {
+        customImages[idx + 1] = URL.createObjectURL(file);
+      });
+      renderFlowers();
+    });
+
+    renderFlowers();
+    renderSeasonCalendar();
+  </script>
+</body>
+</html>
